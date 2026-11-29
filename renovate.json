@@ -1,6 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "local>hideokamoto/renovate-config"
-  ]
+  "extends": ["local>hideokamoto/renovate-config"]
 }
