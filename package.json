@@ -39,6 +39,10 @@
     "type": "git",
     "url": "git+https://github.com/hideokamoto/stripe-search-ql.git"
   },
+  "homepage": "https://github.com/hideokamoto/stripe-search-ql#readme",
+  "bugs": {
+    "url": "https://github.com/hideokamoto/stripe-search-ql/issues"
+  },
   "keywords": [
     "stripe",
     "search",
