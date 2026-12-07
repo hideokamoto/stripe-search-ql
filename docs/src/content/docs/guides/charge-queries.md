@@ -1,4 +1,5 @@
 ---
+
 title: Charge Queries
 description: Using chargeTemplates to build common Stripe Charge Search queries
 ---
@@ -69,7 +70,8 @@ import { chargeTemplates } from "stripe-search-ql";
 const failedHighValue = chargeTemplates
   .highValue(10000)
   .and()
-  .field("currency").equals("usd")
+  .field("currency")
+  .equals("usd")
   .build();
 // => 'amount>=10000 AND currency:"usd"'
 ```

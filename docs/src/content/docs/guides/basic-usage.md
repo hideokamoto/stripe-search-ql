@@ -1,4 +1,5 @@
 ---
+
 title: Basic Usage
 description: How to use stripeQuery() to build Stripe Search API queries
 ---
@@ -12,10 +13,7 @@ Use `.field(name).equals(value)` to match a field exactly:
 ```typescript
 import { stripeQuery } from "stripe-search-ql";
 
-const query = stripeQuery()
-  .field("email")
-  .equals("amy@rocketrides.io")
-  .build();
+const query = stripeQuery().field("email").equals("amy@rocketrides.io").build();
 // => 'email:"amy@rocketrides.io"'
 ```
 
@@ -24,10 +22,7 @@ const query = stripeQuery()
 Use `.field(name).contains(value)` for a partial string match (minimum 3 characters):
 
 ```typescript
-const query = stripeQuery()
-  .field("email")
-  .contains("rocket")
-  .build();
+const query = stripeQuery().field("email").contains("rocket").build();
 // => 'email~"rocket"'
 ```
 
@@ -58,10 +53,7 @@ stripeQuery().field("amount").between(1000, 5000).build();
 ## NULL check
 
 ```typescript
-const query = stripeQuery()
-  .field("description")
-  .isNull()
-  .build();
+const query = stripeQuery().field("description").isNull().build();
 // => 'description:null'
 ```
 
@@ -70,10 +62,7 @@ const query = stripeQuery()
 Use `.not(field)` to negate a field condition:
 
 ```typescript
-const query = stripeQuery()
-  .not("currency")
-  .equals("jpy")
-  .build();
+const query = stripeQuery().not("currency").equals("jpy").build();
 // => '-currency:"jpy"'
 ```
 
@@ -84,17 +73,21 @@ Use `.and()` or `.or()` to combine multiple conditions. Note: you cannot mix AND
 ```typescript
 // AND
 const andQuery = stripeQuery()
-  .field("email").equals("amy@rocketrides.io")
+  .field("email")
+  .equals("amy@rocketrides.io")
   .and()
-  .field("currency").equals("usd")
+  .field("currency")
+  .equals("usd")
   .build();
 // => 'email:"amy@rocketrides.io" AND currency:"usd"'
 
 // OR
 const orQuery = stripeQuery()
-  .field("currency").equals("usd")
+  .field("currency")
+  .equals("usd")
   .or()
-  .field("currency").equals("eur")
+  .field("currency")
+  .equals("eur")
   .build();
 // => 'currency:"usd" OR currency:"eur"'
 ```
@@ -103,24 +96,15 @@ const orQuery = stripeQuery()
 
 ```typescript
 // Exact match on metadata
-const query = stripeQuery()
-  .metadata("order-id")
-  .equals("ord_123")
-  .build();
+const query = stripeQuery().metadata("order-id").equals("ord_123").build();
 // => 'metadata["order-id"]:"ord_123"'
 
 // Substring match on metadata
-const substringQuery = stripeQuery()
-  .metadata("notes")
-  .contains("vip")
-  .build();
+const substringQuery = stripeQuery().metadata("notes").contains("vip").build();
 // => 'metadata["notes"]~"vip"'
 
 // Negated metadata
-const negatedQuery = stripeQuery()
-  .notMetadata("internal-tag")
-  .equals("test")
-  .build();
+const negatedQuery = stripeQuery().notMetadata("internal-tag").equals("test").build();
 // => '-metadata["internal-tag"]:"test"'
 ```
 
@@ -128,11 +112,14 @@ const negatedQuery = stripeQuery()
 
 ```typescript
 const query = stripeQuery()
-  .field("email").equals("amy@rocketrides.io")
+  .field("email")
+  .equals("amy@rocketrides.io")
   .and()
-  .metadata("donation-id").equals("asdf-jkl")
+  .metadata("donation-id")
+  .equals("asdf-jkl")
   .and()
-  .field("amount").greaterThan(1000)
+  .field("amount")
+  .greaterThan(1000)
   .build();
 // => 'email:"amy@rocketrides.io" AND metadata["donation-id"]:"asdf-jkl" AND amount>1000'
 ```

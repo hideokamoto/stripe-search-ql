@@ -1,4 +1,5 @@
 ---
+
 title: Customer Queries
 description: Using customerQuery() to build Stripe Customer Search queries
 ---
@@ -13,13 +14,13 @@ import { customerQuery } from "stripe-search-ql";
 
 ## Searchable fields
 
-| Method | Stripe field | Supported operators |
-|--------|-------------|---------------------|
-| `.email()` | `email` | equals, contains |
-| `.name()` | `name` | equals, contains |
-| `.phone()` | `phone` | equals, contains |
-| `.description()` | `description` | equals, contains |
-| `.created()` | `created` | numeric comparisons |
+| Method           | Stripe field    | Supported operators      |
+| ---------------- | --------------- | ------------------------ |
+| `.email()`       | `email`         | equals, contains         |
+| `.name()`        | `name`          | equals, contains         |
+| `.phone()`       | `phone`         | equals, contains         |
+| `.description()` | `description`   | equals, contains         |
+| `.created()`     | `created`       | numeric comparisons      |
 | `.metadata(key)` | `metadata[key]` | equals, contains, isNull |
 
 ## Examples
@@ -27,18 +28,14 @@ import { customerQuery } from "stripe-search-ql";
 ### Search by email
 
 ```typescript
-const query = customerQuery()
-  .email().equals("amy@rocketrides.io")
-  .build();
+const query = customerQuery().email().equals("amy@rocketrides.io").build();
 // => 'email:"amy@rocketrides.io"'
 ```
 
 ### Search by name (partial)
 
 ```typescript
-const query = customerQuery()
-  .name().contains("Amy")
-  .build();
+const query = customerQuery().name().contains("Amy").build();
 // => 'name~"Amy"'
 ```
 
@@ -46,18 +43,14 @@ const query = customerQuery()
 
 ```typescript
 // Customers created after a Unix timestamp
-const query = customerQuery()
-  .created().greaterThan(1700000000)
-  .build();
+const query = customerQuery().created().greaterThan(1700000000).build();
 // => 'created>1700000000'
 ```
 
 ### Search by metadata
 
 ```typescript
-const query = customerQuery()
-  .metadata("plan").equals("enterprise")
-  .build();
+const query = customerQuery().metadata("plan").equals("enterprise").build();
 // => 'metadata["plan"]:"enterprise"'
 ```
 
@@ -65,9 +58,11 @@ const query = customerQuery()
 
 ```typescript
 const query = customerQuery()
-  .email().contains("rocketrides")
+  .email()
+  .contains("rocketrides")
   .and()
-  .metadata("tier").equals("gold")
+  .metadata("tier")
+  .equals("gold")
   .build();
 // => 'email~"rocketrides" AND metadata["tier"]:"gold"'
 ```
@@ -80,9 +75,7 @@ import { customerQuery } from "stripe-search-ql";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
-const query = customerQuery()
-  .email().equals("amy@rocketrides.io")
-  .build();
+const query = customerQuery().email().equals("amy@rocketrides.io").build();
 
 const { data: customers } = await stripe.customers.search({ query });
 ```

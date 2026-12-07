@@ -16,24 +16,15 @@ npm install stripe-search-ql
 import { stripeQuery } from "stripe-search-ql";
 
 // 完全一致検索
-const query = stripeQuery()
-  .field("email")
-  .equals("amy@rocketrides.io")
-  .build();
+const query = stripeQuery().field("email").equals("amy@rocketrides.io").build();
 // => 'email:"amy@rocketrides.io"'
 
 // 数値比較
-const amountQuery = stripeQuery()
-  .field("amount")
-  .greaterThan(1000)
-  .build();
+const amountQuery = stripeQuery().field("amount").greaterThan(1000).build();
 // => 'amount>1000'
 
 // 部分文字列マッチ
-const substringQuery = stripeQuery()
-  .field("email")
-  .contains("amy")
-  .build();
+const substringQuery = stripeQuery().field("email").contains("amy").build();
 // => 'email~"amy"'
 ```
 
@@ -65,17 +56,11 @@ const orQuery = stripeQuery()
 
 ```typescript
 // メタデータの完全一致
-const metadataQuery = stripeQuery()
-  .metadata("donation-id")
-  .equals("asdf-jkl")
-  .build();
+const metadataQuery = stripeQuery().metadata("donation-id").equals("asdf-jkl").build();
 // => 'metadata["donation-id"]:"asdf-jkl"'
 
 // メタデータの部分文字列マッチ
-const metadataSubstringQuery = stripeQuery()
-  .metadata("key")
-  .contains("value")
-  .build();
+const metadataSubstringQuery = stripeQuery().metadata("key").contains("value").build();
 // => 'metadata["key"]~"value"'
 ```
 
@@ -83,17 +68,11 @@ const metadataSubstringQuery = stripeQuery()
 
 ```typescript
 // フィールドの否定
-const negatedQuery = stripeQuery()
-  .not("currency")
-  .equals("jpy")
-  .build();
+const negatedQuery = stripeQuery().not("currency").equals("jpy").build();
 // => '-currency:"jpy"'
 
 // メタデータの否定
-const negatedMetadataQuery = stripeQuery()
-  .notMetadata("donation-id")
-  .equals("asdf-jkl")
-  .build();
+const negatedMetadataQuery = stripeQuery().notMetadata("donation-id").equals("asdf-jkl").build();
 // => '-metadata["donation-id"]:"asdf-jkl"'
 ```
 
@@ -101,17 +80,11 @@ const negatedMetadataQuery = stripeQuery()
 
 ```typescript
 // フィールドがNULLかチェック
-const nullCheckQuery = stripeQuery()
-  .field("url")
-  .isNull()
-  .build();
+const nullCheckQuery = stripeQuery().field("url").isNull().build();
 // => 'url:null'
 
 // メタデータキーが存在しないかチェック
-const metadataNullQuery = stripeQuery()
-  .notMetadata("donation-id")
-  .isNull()
-  .build();
+const metadataNullQuery = stripeQuery().notMetadata("donation-id").isNull().build();
 // => '-metadata["donation-id"]:null'
 ```
 
@@ -209,10 +182,7 @@ import Stripe from "stripe";
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 // クエリを構築
-const query = stripeQuery()
-  .field("email")
-  .equals("customer@example.com")
-  .build();
+const query = stripeQuery().field("email").equals("customer@example.com").build();
 
 // Stripe APIで検索
 const customers = await stripe.customers.search({
@@ -254,4 +224,3 @@ pnpm run typecheck
 ## ライセンス
 
 MIT
-

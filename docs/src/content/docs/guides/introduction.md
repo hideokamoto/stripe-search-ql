@@ -1,4 +1,5 @@
 ---
+
 title: Introduction
 description: stripe-search-ql — TypeScript query builder for Stripe Search API
 ---
@@ -15,9 +16,11 @@ The Stripe Search API accepts a query string with its own syntax. Writing these 
 import { stripeQuery } from "stripe-search-ql";
 
 const query = stripeQuery()
-  .field("email").equals("amy@rocketrides.io")
+  .field("email")
+  .equals("amy@rocketrides.io")
   .and()
-  .field("amount").greaterThan(1000)
+  .field("amount")
+  .greaterThan(1000)
   .build();
 // => 'email:"amy@rocketrides.io" AND amount>1000'
 ```
