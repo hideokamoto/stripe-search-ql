@@ -1,4 +1,5 @@
 ---
+
 title: Installation
 description: How to install stripe-search-ql
 ---
@@ -46,10 +47,7 @@ import { stripeQuery } from "stripe-search-ql";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
-const query = stripeQuery()
-  .field("email")
-  .equals("customer@example.com")
-  .build();
+const query = stripeQuery().field("email").equals("customer@example.com").build();
 
 const customers = await stripe.customers.search({ query });
 ```

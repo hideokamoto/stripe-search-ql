@@ -16,24 +16,15 @@ npm install stripe-search-ql
 import { stripeQuery } from "stripe-search-ql";
 
 // Exact match search
-const query = stripeQuery()
-  .field("email")
-  .equals("amy@rocketrides.io")
-  .build();
+const query = stripeQuery().field("email").equals("amy@rocketrides.io").build();
 // => 'email:"amy@rocketrides.io"'
 
 // Numeric comparison
-const amountQuery = stripeQuery()
-  .field("amount")
-  .greaterThan(1000)
-  .build();
+const amountQuery = stripeQuery().field("amount").greaterThan(1000).build();
 // => 'amount>1000'
 
 // Substring match
-const substringQuery = stripeQuery()
-  .field("email")
-  .contains("amy")
-  .build();
+const substringQuery = stripeQuery().field("email").contains("amy").build();
 // => 'email~"amy"'
 ```
 
@@ -65,17 +56,11 @@ const orQuery = stripeQuery()
 
 ```typescript
 // Exact match for metadata
-const metadataQuery = stripeQuery()
-  .metadata("donation-id")
-  .equals("asdf-jkl")
-  .build();
+const metadataQuery = stripeQuery().metadata("donation-id").equals("asdf-jkl").build();
 // => 'metadata["donation-id"]:"asdf-jkl"'
 
 // Substring match for metadata
-const metadataSubstringQuery = stripeQuery()
-  .metadata("key")
-  .contains("value")
-  .build();
+const metadataSubstringQuery = stripeQuery().metadata("key").contains("value").build();
 // => 'metadata["key"]~"value"'
 ```
 
@@ -83,17 +68,11 @@ const metadataSubstringQuery = stripeQuery()
 
 ```typescript
 // Field negation
-const negatedQuery = stripeQuery()
-  .not("currency")
-  .equals("jpy")
-  .build();
+const negatedQuery = stripeQuery().not("currency").equals("jpy").build();
 // => '-currency:"jpy"'
 
 // Metadata negation
-const negatedMetadataQuery = stripeQuery()
-  .notMetadata("donation-id")
-  .equals("asdf-jkl")
-  .build();
+const negatedMetadataQuery = stripeQuery().notMetadata("donation-id").equals("asdf-jkl").build();
 // => '-metadata["donation-id"]:"asdf-jkl"'
 ```
 
@@ -101,17 +80,11 @@ const negatedMetadataQuery = stripeQuery()
 
 ```typescript
 // Check if field is NULL
-const nullCheckQuery = stripeQuery()
-  .field("url")
-  .isNull()
-  .build();
+const nullCheckQuery = stripeQuery().field("url").isNull().build();
 // => 'url:null'
 
 // Check if metadata key does not exist
-const metadataNullQuery = stripeQuery()
-  .notMetadata("donation-id")
-  .isNull()
-  .build();
+const metadataNullQuery = stripeQuery().notMetadata("donation-id").isNull().build();
 // => '-metadata["donation-id"]:null'
 ```
 
@@ -209,10 +182,7 @@ import Stripe from "stripe";
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 // Build query
-const query = stripeQuery()
-  .field("email")
-  .equals("customer@example.com")
-  .build();
+const query = stripeQuery().field("email").equals("customer@example.com").build();
 
 // Search with Stripe API
 const customers = await stripe.customers.search({
