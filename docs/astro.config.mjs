@@ -10,9 +10,13 @@ export default defineConfig({
     starlight({
       title: "stripe-search-ql",
       description: "TypeScript query builder for Stripe Search API",
-      social: {
-        github: "https://github.com/hideokamoto/stripe-search-ql",
-      },
+      social: [
+        {
+          icon: "github",
+          label: "GitHub",
+          href: "https://github.com/hideokamoto/stripe-search-ql",
+        },
+      ],
       plugins: [
         starlightTypeDoc({
           entryPoints: ["../src/index.ts"],
@@ -31,7 +35,7 @@ export default defineConfig({
       sidebar: [
         {
           label: "Getting Started",
-          autogenerate: { directory: "guides", collapsed: false },
+          items: [{ autogenerate: { directory: "guides", collapsed: false } }],
         },
         typeDocSidebarGroup,
       ],
