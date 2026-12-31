@@ -6,7 +6,7 @@ description: How to install stripe-search-ql
 
 ## Requirements
 
-- Node.js 18 or later
+- Node.js 22, 24, or 26 or later
 - TypeScript 5.0 or later (recommended)
 
 ## Install
